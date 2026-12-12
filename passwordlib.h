@@ -9,7 +9,7 @@
  *  - uma lista encadeada para guardar várias senhas geradas;
  *  - gravação de um hash simples em arquivo.
  */
-
+//
 #ifndef PASSWORDLIB_H
 #define PASSWORDLIB_H
 

@@ -4,7 +4,7 @@
  *
  * A documentação das funções públicas está em passwordlib.h.
  */
-
+//
 #include "passwordlib.h"
 #include <stdlib.h>
 #include <string.h>
