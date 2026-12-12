@@ -1,0 +1,22 @@
+# Doxyfile mínimo: só o que muda em relação ao padrão.
+# Para ver todas as opções, rode "doxygen -g Doxyfile.completo".
+
+PROJECT_NAME           = "Gerador de Senhas"
+PROJECT_BRIEF          = "Biblioteca em C para gerar, validar e guardar senhas"
+
+OUTPUT_LANGUAGE        = Brazilian
+INPUT_ENCODING         = UTF-8
+
+# Arquivos lidos pelo Doxygen (a página inicial vem do mainpage.dox)
+INPUT                  = mainpage.dox passwordlib.h passwordlib.c main.c
+
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_STATIC         = YES
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
