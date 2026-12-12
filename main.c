@@ -23,6 +23,7 @@
 #include <time.h>
 #include <string.h>
 
+//
 /**
  * @brief Lê um número inteiro digitado pelo usuário.
  *
