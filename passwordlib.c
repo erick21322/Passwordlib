@@ -109,7 +109,16 @@ int senha_gerar(char *dest, int tam, OpcoesSenha op){
     int i = 0; // Posição atual em dest
 
     // Garante que ao menos 1 caractere de cada tipo esteja na senha
-    if(op.minusculas){ dest[i++] = sortear(MIN); }
+    //Verifica se umas da opções estão ativadas
+    if(op.minusculas){ dest[i++] = sortear(MIN); }//Soteia um elemento da constante na posição i de dest; dest[i++] = salva algo na posição i e logo depois incrementa
+
+    /*
+     * dest[i++] = 'a'; equivale a
+     *
+     * dest[i] = 'a';
+     * i++;
+     *
+     */
 
     if(op.maiusculas){ dest[i++] = sortear(MAI); }
 
