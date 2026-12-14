@@ -30,7 +30,7 @@
 
 /*
  * Devolve um caractere aleatório de um conjunto.
- * `rand() % tamanho` dá um índice válido entre 0 e tamanho - 1.
+ * `rand() % tamanho` dá um índice válido entre 0 e o tamanho da string menos 1.
  * Parâmetro conjunto: String com os caracteres possíveis.
  * Retorno: Um caractere sorteado de conjunto.
  */
