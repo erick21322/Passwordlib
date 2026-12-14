@@ -1,18 +1,17 @@
-/**
- * @file main.c
- * @brief Programa de menu para gerar, validar e guardar senhas.
+/*
+ * Programa de menu para gerar, validar e guardar senhas.
  *
  * Opções do menu:
- *  -# Gerar uma senha aleatória
- *  -# Gerar várias senhas e escolher uma
- *  -# Mostrar a senha guardada
- *  -# Validar a senha guardada
- *  -# Validar uma senha digitada
- *  -# Excluir a senha guardada
- *  -# Sair (grava o hash da senha guardada)
+ * -# Gerar uma senha aleatória
+ * -# Gerar várias senhas e escolher uma
+ * -# Mostrar a senha guardada
+ * -# Validar a senha guardada
+ * -# Validar uma senha digitada
+ * -# Excluir a senha guardada
+ * -# Sair (grava o hash da senha guardada)
  *
- * @note Compile com a biblioteca de matemática:
- *       `gcc main.c passwordlib.c -o senhas -lm`
+ * Observação: Compile com a biblioteca de matemática:
+ * `gcc main.c passwordlib.c -o senhas -lm`
  */
 
 #include "passwordlib.h"
@@ -24,14 +23,14 @@
 #include <string.h>
 
 //
-/**
- * @brief Lê um número inteiro digitado pelo usuário.
+/*
+ * Lê um número inteiro digitado pelo usuário.
  *
  * Lê a linha como texto e só depois converte, para não travar quando o
  * usuário digita letras. Repete até receber um número.
  *
- * @param[in] msg Mensagem exibida antes da leitura.
- * @return O número lido, ou 0 se a entrada acabar (EOF).
+ * [in] msg Mensagem exibida antes da leitura.
+ * Retorno: O número lido, ou 0 se a entrada acabar (EOF).
  */
 static int ler_int(const char *msg){
 
@@ -48,8 +47,8 @@ static int ler_int(const char *msg){
 
 }
 
-/**
- * @brief Espera o usuário apertar Enter.
+/*
+ * Espera o usuário apertar Enter.
  *
  * Usada antes de limpar a tela, para dar tempo de ler a mensagem.
  */
@@ -60,13 +59,13 @@ void pausar(void){
 
 }
 
-/**
- * @brief Função principal: mostra o menu e executa a opção escolhida.
+/*
+ * Função principal: mostra o menu e executa a opção escolhida.
  *
  * Ao sair, grava o hash da senha guardada (se houver) e libera a lista
  * de senhas.
  *
- * @return 0 ao terminar normalmente.
+ * Retorno: 0 ao terminar normalmente.
  */
 int main(){
 

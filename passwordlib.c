@@ -1,10 +1,3 @@
-/**
- * @file passwordlib.c
- * @brief Implementação da biblioteca de senhas.
- *
- * A documentação das funções públicas está em passwordlib.h.
- */
-//
 #include "passwordlib.h"
 #include <stdlib.h>
 #include <string.h>
@@ -14,35 +7,32 @@
 #include <time.h>
 #include <math.h>
 
-/** @name Conjuntos de caracteres usados na geração
- *  @{ */
-#define MIN "abcdefghijklmnopqrstuvwxyz"  ///< Letras minúsculas.
-#define MAI "ABCDEFGHIJKLMNOPQRSTUVWXYZ"  ///< Letras maiúsculas.
-#define DIG "0123456789"                  ///< Dígitos.
-#define SIM "!@#$%&*?-_+="                ///< Símbolos.
-/** @} */
 
-/** @name Flags de falha
- *  Cada flag ocupa um bit diferente da máscara, então várias podem estar
- *  ligadas ao mesmo tempo (usando o operador |).
- *  @{ */
-#define SENHA_FALTA_MINUSCULA (1<<0)  ///< Não tem letra minúscula.
-#define SENHA_FALTA_MAIUSCULA (1<<1)  ///< Não tem letra maiúscula.
-#define SENHA_FALTA_DIGITO    (1<<2)  ///< Não tem dígito.
-#define SENHA_FALTA_SIMBOLO   (1<<3)  ///< Não tem símbolo.
-#define SENHA_MUITO_CURTA     (1<<4)  ///< Menor que o tamanho mínimo.
-#define SENHA_TEM_ESPACO      (1<<5)  ///< Contém espaço em branco.
-/** @} */
+#define MIN "abcdefghijklmnopqrstuvwxyz"  // Letras minúsculas.
+#define MAI "ABCDEFGHIJKLMNOPQRSTUVWXYZ"  // Letras maiúsculas.
+#define DIG "0123456789"                  // Dígitos.
+#define SIM "!@#$%&*?-_+="                // Símbolos.
+
+
+/*
+ * Cada flag ocupa um bit diferente da máscara, então várias podem estar
+ * ligadas ao mesmo tempo (usando o operador |).
+ */
+#define SENHA_FALTA_MINUSCULA (1<<0)  // Não tem letra minúscula.
+#define SENHA_FALTA_MAIUSCULA (1<<1)  // Não tem letra maiúscula.
+#define SENHA_FALTA_DIGITO    (1<<2)  // Não tem dígito.
+#define SENHA_FALTA_SIMBOLO   (1<<3)  // Não tem símbolo.
+#define SENHA_MUITO_CURTA     (1<<4)  // Menor que o tamanho mínimo.
+#define SENHA_TEM_ESPACO      (1<<5)  // Contém espaço em branco.
+
 
 /* Funções "static" ficam privadas ao .c */
 
-/**
- * @brief Devolve um caractere aleatório de um conjunto.
- *
+/*
+ * Devolve um caractere aleatório de um conjunto.
  * `rand() % tamanho` dá um índice válido entre 0 e tamanho - 1.
- *
- * @param[in] conjunto String com os caracteres possíveis.
- * @return Um caractere sorteado de @p conjunto.
+ * Parâmetro conjunto: String com os caracteres possíveis.
+ * Retorno: Um caractere sorteado de conjunto.
  */
 static char sortear(const char *conjunto){
 
@@ -50,14 +40,12 @@ static char sortear(const char *conjunto){
 
 }
 
-/**
- * @brief Embaralha os caracteres de uma string (algoritmo Fisher-Yates).
- *
+/*
+ * Embaralha os caracteres de uma string (algoritmo Fisher-Yates).
  * Percorre de trás para frente, trocando cada posição com outra posição
  * aleatória entre 0 e a posição atual.
- *
- * @param[in,out] s Texto a embaralhar.
- * @param[in]     n Quantidade de caracteres a embaralhar.
+ * Parâmetro s: Texto a embaralhar.
+ * Parâmetro n: Quantidade de caracteres a embaralhar.
  */
 static void embaralhar (char *s, int n){
 
