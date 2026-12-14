@@ -1,19 +1,3 @@
-/*
- * Programa de menu para gerar, validar e guardar senhas.
- *
- * Opções do menu:
- * -# Gerar uma senha aleatória
- * -# Gerar várias senhas e escolher uma
- * -# Mostrar a senha guardada
- * -# Validar a senha guardada
- * -# Validar uma senha digitada
- * -# Excluir a senha guardada
- * -# Sair (grava o hash da senha guardada)
- *
- * Observação: Compile com a biblioteca de matemática:
- * `gcc main.c passwordlib.c -o senhas -lm`
- */
-
 #include "passwordlib.h"
 #include <stdio.h>
 #include <stdlib.h>
